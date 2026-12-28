@@ -1,0 +1,19 @@
+[Unit]
+Description=PodGuard Flask API
+Requires=podguard-db.service
+After=podguard-db.service
+
+[Container]
+ContainerName=podguard-api
+Image=localhost/podguard-api:1.0
+Network=podguard.network
+Environment=DB_HOST=podguard-db
+Environment=DB_NAME=podguard
+Environment=DB_USER=podguard
+Secret=podguard_db_password,type=env,target=DB_PASSWORD
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

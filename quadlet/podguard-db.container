@@ -1,0 +1,19 @@
+[Unit]
+Description=PodGuard PostgreSQL database
+
+[Container]
+ContainerName=podguard-db
+Image=docker.io/library/postgres:16
+Network=podguard.network
+Environment=POSTGRES_USER=podguard
+Environment=POSTGRES_DB=podguard
+Secret=podguard_db_password,type=env,target=POSTGRES_PASSWORD
+Volume=/srv/podguard/pgdata:/var/lib/postgresql/data
+HealthCmd=pg_isready -U podguard
+HealthInterval=30s
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

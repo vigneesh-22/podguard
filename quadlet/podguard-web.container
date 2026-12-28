@@ -1,0 +1,17 @@
+[Unit]
+Description=PodGuard Nginx web front end
+Requires=podguard-api.service
+After=podguard-api.service
+
+[Container]
+ContainerName=podguard-web
+Image=localhost/podguard-web:1.0
+Network=podguard.network
+# rootless users cannot bind ports below 1024, so publish 8080
+PublishPort=8080:80
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
