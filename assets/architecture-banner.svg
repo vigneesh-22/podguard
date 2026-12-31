@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" width="920" height="300">
+  <defs>
+    <linearGradient id="pgBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14080a"/>
+      <stop offset="55%" stop-color="#1a1216"/>
+      <stop offset="100%" stop-color="#0e1117"/>
+    </linearGradient>
+    <linearGradient id="rhelGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ee0000"/>
+      <stop offset="100%" stop-color="#ff6b6b"/>
+    </linearGradient>
+    <filter id="redGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="bp" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#ee0000" stroke-width="0.4" opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <rect width="920" height="300" rx="16" fill="url(#pgBg)"/>
+  <rect width="920" height="300" rx="16" fill="url(#bp)"/>
+
+  <!-- Header -->
+  <g transform="translate(36, 30)">
+    <rect x="0" y="0" width="128" height="24" rx="4" fill="#ee0000" opacity="0.16" stroke="#ee0000" stroke-width="1"/>
+    <circle cx="14" cy="12" r="4" fill="#ee0000">
+      <animate attributeName="opacity" values="1;0.25;1" dur="1.4s" repeatCount="indefinite"/>
+    </circle>
+    <text x="26" y="16" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#ff9494">SELINUX ENFORCING</text>
+  </g>
+  <text x="36" y="92" font-family="system-ui,-apple-system,sans-serif" font-size="38" font-weight="800" fill="#f8fafc">Pod<tspan fill="url(#rhelGrad)">Guard</tspan></text>
+  <text x="36" y="118" font-family="ui-monospace,Menlo,monospace" font-size="13" fill="#9ca3af">Hardened Rootless 3-Tier Podman Platform · Quadlet · RHEL 9 · LVM/XFS</text>
+
+  <!-- Security Boundary Frame -->
+  <rect x="36" y="142" width="848" height="128" rx="12" fill="#0d1117" fill-opacity="0.72" stroke="#ee0000" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <text x="52" y="160" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#f87171">USER: podguard (rootless / linger / systemd --user / podguard.network)</text>
+
+  <!-- Tier Boxes -->
+  <!-- 1. Browser / firewalld -->
+  <g transform="translate(56, 178)">
+    <rect width="126" height="68" rx="8" fill="#161b22" stroke="#64748b" stroke-width="1.2"/>
+    <text x="63" y="25" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#e2e8f0">Client / FW</text>
+    <text x="63" y="42" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#94a3b8">firewalld</text>
+    <text x="63" y="57" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#f87171">:8080/tcp</text>
+  </g>
+
+  <!-- 2. Nginx -->
+  <g transform="translate(232, 178)">
+    <rect width="142" height="68" rx="8" fill="#161b22" stroke="#22c55e" stroke-width="1.2"/>
+    <text x="71" y="25" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#86efac">podguard-web</text>
+    <text x="71" y="42" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#94a3b8">Nginx :80</text>
+    <text x="71" y="57" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9.5" fill="#4ade80">proxy /api/</text>
+  </g>
+
+  <!-- 3. Flask API -->
+  <g transform="translate(424, 178)">
+    <rect width="142" height="68" rx="8" fill="#161b22" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="71" y="25" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#7dd3fc">podguard-api</text>
+    <text x="71" y="42" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#94a3b8">Flask :5000</text>
+    <text x="71" y="57" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9.5" fill="#38bdf8">Podman Secret</text>
+  </g>
+
+  <!-- 4. PostgreSQL -->
+  <g transform="translate(616, 178)">
+    <rect width="132" height="68" rx="8" fill="#161b22" stroke="#a78bfa" stroke-width="1.2"/>
+    <text x="66" y="25" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#c4b5fd">podguard-db</text>
+    <text x="66" y="42" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#94a3b8">Postgres 16</text>
+    <text x="66" y="57" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9.5" fill="#a78bfa">pg_isready 30s</text>
+  </g>
+
+  <!-- 5. LVM/XFS -->
+  <g transform="translate(778, 178)">
+    <rect width="88" height="68" rx="8" fill="#1f1414" stroke="#ee0000" stroke-width="1.2"/>
+    <text x="44" y="25" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" fill="#fca5a5">LVM+XFS</text>
+    <text x="44" y="42" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#94a3b8">vg_podguard</text>
+    <text x="44" y="57" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="8.5" fill="#f87171">container_file_t</text>
+  </g>
+
+  <!-- Connecting lines -->
+  <g stroke="#475569" stroke-width="1.8" stroke-dasharray="4 3">
+    <line x1="182" y1="212" x2="232" y2="212"/>
+    <line x1="374" y1="212" x2="424" y2="212"/>
+    <line x1="566" y1="212" x2="616" y2="212"/>
+    <line x1="748" y1="212" x2="778" y2="212"/>
+  </g>
+
+  <!-- Animated request packet moving across tiers -->
+  <circle cy="212" r="4.5" fill="#ff4d4d" filter="url(#redGlow)">
+    <animate attributeName="cx" values="182;232;374;424;566;616;748;778" keyTimes="0;0.14;0.28;0.42;0.57;0.71;0.88;1" dur="4.2s" repeatCount="indefinite"/>
+  </circle>
+  <!-- Animated return pulse -->
+  <circle cy="222" r="3" fill="#4ade80" opacity="0.85">
+    <animate attributeName="cx" values="778;616;424;232;182" dur="4.2s" begin="2.1s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Top-right status badges -->
+  <g transform="translate(700, 34)" font-family="ui-monospace,Menlo,monospace" font-size="10.5">
+    <rect x="0" y="0" width="184" height="58" rx="8" fill="#161b22" stroke="#30363d"/>
+    <text x="14" y="21" fill="#8b949e">RHCSA + EX188 LAB</text>
+    <text x="14" y="40" fill="#4ade80">● HEALTH: /api/health</text>
+    <circle cx="164" cy="36" r="4" fill="#4ade80">
+      <animate attributeName="r" values="3;6;3" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>
